@@ -1,0 +1,105 @@
+
+        /* Set Font to Inter for a modern look */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+            text-align: right;
+            direction: rtl;
+            padding: 2rem 1rem;
+        }
+
+        /* General Layout */
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Status Tags Styling */
+        .status-tag {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-top: 1rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        }
+        
+        /* General Card Styling */
+        .student-card {
+            border: 1px solid #e0e0e0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .student-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* --- UNIQUE CARD STYLING --- */
+        /* Ahmed (Index 0) - Blue */
+        .student-card-0 { 
+            background: linear-gradient(135deg, #e0f2fe, #bfdbfe);
+            border-top: 6px solid #3b82f6;
+            box-shadow: 0 8px 10px -5px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Mahmoud (Index 1) - Green */
+        .student-card-1 { 
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border-top: 6px solid #10b981;
+            box-shadow: 0 8px 10px -5px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Sara (Index 2) - Red/Pink */
+        .student-card-2 { 
+            background: linear-gradient(135deg, #fff7ed, #fee2e2);
+            border-top: 6px solid #f43f5e;
+            box-shadow: 0 8px 10px -5px rgba(244, 63, 94, 0.3);
+        }
+
+        /* Omar (Index 3) - Violet */
+        .student-card-3 { 
+            background: linear-gradient(135deg, #f5f3ff, #e0e7ff);
+            border-top: 6px solid #7c3aed;
+            box-shadow: 0 8px 10px -5px rgba(124, 58, 237, 0.3);
+        }
+
+        /* Nour (Index 4) - Cyan */
+        .student-card-4 { 
+            background: linear-gradient(135deg, #f0f9ff, #cffafe);
+            border-top: 6px solid #06b6d4;
+            box-shadow: 0 8px 10px -5px rgba(6, 182, 212, 0.3);
+        }
+
+        /* Youssef (Index 5) - Amber */
+        .student-card-5 { 
+            background: linear-gradient(135deg, #fefce8, #fef08a);
+            border-top: 6px solid #f59e0b;
+            box-shadow: 0 8px 10px -5px rgba(245, 158, 11, 0.3);
+        }
+
+        /* Hala (Index 6) - Rose */
+        .student-card-6 { 
+            background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+            border-top: 6px solid #ec4899;
+            box-shadow: 0 8px 10px -5px rgba(236, 72, 153, 0.3);
+        }
+        /* --- END UNIQUE CARD STYLING --- */
+
+        /* Responsive Adjustments */
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem;
+            }
+            .stats h2 {
+                font-size: 2rem;
+            }
+            .stats > div {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+        }
+    

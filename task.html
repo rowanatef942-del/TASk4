@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> student Anlayses</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Set Font to Inter for a modern look */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+            text-align: right;
+            direction: rtl;
+            padding: 2rem 1rem;
+        }
+
+        /* General Layout */
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Status Tags Styling */
+        .status-tag {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-top: 1rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        }
+        
+        /* General Card Styling */
+        .student-card {
+            border: 1px solid #e0e0e0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .student-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* --- UNIQUE CARD STYLING --- */
+        /* Ahmed (Index 0) - Blue */
+        .student-card-0 { 
+            background: linear-gradient(135deg, #e0f2fe, #bfdbfe);
+            border-top: 6px solid #3b82f6;
+            box-shadow: 0 8px 10px -5px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Mahmoud (Index 1) - Green */
+        .student-card-1 { 
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border-top: 6px solid #10b981;
+            box-shadow: 0 8px 10px -5px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Sara (Index 2) - Red/Pink */
+        .student-card-2 { 
+            background: linear-gradient(135deg, #fff7ed, #fee2e2);
+            border-top: 6px solid #f43f5e;
+            box-shadow: 0 8px 10px -5px rgba(244, 63, 94, 0.3);
+        }
+
+        /* Omar (Index 3) - Violet */
+        .student-card-3 { 
+            background: linear-gradient(135deg, #f5f3ff, #e0e7ff);
+            border-top: 6px solid #7c3aed;
+            box-shadow: 0 8px 10px -5px rgba(124, 58, 237, 0.3);
+        }
+
+        /* Nour (Index 4) - Cyan */
+        .student-card-4 { 
+            background: linear-gradient(135deg, #f0f9ff, #cffafe);
+            border-top: 6px solid #06b6d4;
+            box-shadow: 0 8px 10px -5px rgba(6, 182, 212, 0.3);
+        }
+
+        /* Youssef (Index 5) - Amber */
+        .student-card-5 { 
+            background: linear-gradient(135deg, #fefce8, #fef08a);
+            border-top: 6px solid #f59e0b;
+            box-shadow: 0 8px 10px -5px rgba(245, 158, 11, 0.3);
+        }
+
+        /* Hala (Index 6) - Rose */
+        .student-card-6 { 
+            background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+            border-top: 6px solid #ec4899;
+            box-shadow: 0 8px 10px -5px rgba(236, 72, 153, 0.3);
+        }
+        /* --- END UNIQUE CARD STYLING --- */
+
+        /* Responsive Adjustments */
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem;
+            }
+            .stats h2 {
+                font-size: 2rem;
+            }
+            .stats > div {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="max-w-7xl mx-auto">
+    <!-- The JavaScript below includes your provided logic, with necessary modifications to document.write() to add unique classes and enhance structure. -->
+    <script>
+        // عرض بيانات الطلاب
+
+        const students = [
+            {
+                name: "Ahmed",
+                age: 17,
+                grade: "A",
+                subject: "Math",
+                teacher: "Mr. Khaled",
+                isPresent: true,
+                absences: 1,
+                score: 92,
+            },
+            {
+                name: "Mahmoud",
+                age: 18,
+                grade: "B",
+                subject: "Physics",
+                teacher: "Ms. Salma",
+                isPresent: true,
+                absences: 2,
+                score: 85,
+            },
+            {
+                name: "Sara",
+                age: 17,
+                grade: "A+",
+                subject: "English",
+                teacher: "Mr. Tamer",
+                isPresent: false,
+                absences: 0,
+                score: 98,
+            },
+            {
+                name: "Omar",
+                age: 16,
+                grade: "C",
+                subject: "History",
+                teacher: "Mrs. Dina",
+                isPresent: false,
+                absences: 4,
+                score: 67,
+            },
+            {
+                name: "Nour",
+                age: 17,
+                grade: "B+",
+                subject: "Biology",
+                teacher: "Mr. Yasser",
+                isPresent: true,
+                absences: 1,
+                score: 89,
+            },
+            {
+                name: "Youssef",
+                age: 18,
+                grade: "A-",
+                subject: "Chemistry",
+                teacher: "Ms. Fatma",
+                isPresent: true,
+                absences: 0,
+                score: 91,
+            },
+            {
+                name: "Hala",
+                age: 16,
+                grade: "C+",
+                subject: "Geography",
+                teacher: "Mr. Ahmed",
+                isPresent: false,
+                absences: 3,
+                score: 72,
+            },
+        ];
+
+
+        // حساب القيم الإحصائية باستخدام while loop
+        let i = 0;
+        let topStudents = 0;
+        let absents = 0;
+
+        while (i < students.length) {
+            // Note: The original condition for topStudents was 'students[i].grade >= 90'.
+            // Since grade is a letter, I'm using 'score' here for logical comparison (90%) for the count.
+            if (students[i].absences > 3) {
+                absents++;
+            }
+            if (students[i].score >= 90) { 
+                topStudents++;
+            }
+            i++;
+        }
+
+        // عرض الإحصائيات في أعلى الصفحة - EDITED document.write() for better styling
+        document.write(`
+            <div class="stats bg-white p-6 rounded-xl shadow-xl mb-12 text-center border-b-8 border-indigo-600">
+                <h2 class="text-4xl font-extrabold text-indigo-800 mb-4 border-b pb-3">📈 لوحة تحليل أداء الطلاب</h2>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-8 sm:space-x-reverse text-xl font-medium">
+                    <p class="text-green-700 p-2 bg-green-50 rounded-lg shadow-sm">عدد المتفوقين (≥ 90%): <span class="text-3xl font-bold">${topStudents}</span></p>
+                    <p class="text-red-700 p-2 bg-red-50 rounded-lg shadow-sm">عدد الغائبين (أكثر من 3 مرات): <span class="text-3xl font-bold">${absents}</span></p>
+                </div>
+            </div>
+            <div class="students-grid">
+        `);
+
+        //  عرض بيانات الطلاب
+        let j = 0; // Index for unique styling
+        for (let student of students) {
+            const uniqueClass = `student-card-${j}`;
+            // EDITED document.write() to include the unique class and Tailwind styling
+            document.write(`
+                <div class="student-card ${uniqueClass} p-6">
+                    <h3 class="text-2xl font-extrabold mb-3 border-b-2 pb-2 text-gray-800">${student.name}</h3>
+                    <p class="text-gray-700 font-medium"><span class="font-semibold text-gray-600">التقدير:</span> <span class="font-extrabold text-lg">${student.grade}</span></p>
+                    <p class="text-gray-700"><span class="font-semibold text-gray-600">عدد الغيابات:</span> <span class="font-extrabold">${student.absences}</span></p>
+                    <p class="text-gray-700"><span class="font-semibold text-gray-600">المادة:</span> ${student.subject}</p>
+                    <p class="text-gray-700"><span class="font-semibold text-gray-600">المعلم:</span> ${student.teacher}</p>
+                    <p class="text-gray-700 mb-4"><span class="font-semibold text-gray-600">النتيجة:</span> <span class="font-extrabold">${student.score}%</span></p>
+            `);
+
+            // شرط الحضور والدرجات
+            if (student.score >= 90 && student.absences <= 3) {
+                document.write(`<p class="status-tag excellent bg-green-100 text-green-700">✨ طالب ممتاز ومستمر</p>`);
+            } else if (student.absences > 3 || student.score < 50) {
+                // Using score for grade < 50 for logical consistency
+                document.write(`<p class="status-tag tracking bg-red-100 text-red-700">⚠️ يحتاج إلى متابعة جادة</p>`);
+            } else {
+                document.write(`<p class="status-tag new bg-yellow-100 text-yellow-700">✅ طالب قيد التقدم</p>`);
+            }
+
+            // تصنيف التقدير باستخدام switch (based on student.grade)
+            document.write(`<div class="mt-4 pt-3 border-t border-gray-300">`);
+            switch (student.grade) {
+                case "A+":
+                    document.write(`<p class="text-blue-700 font-bold">التقييم العام: ممتاز جدًا</p>`);
+                    break;
+                case "A":
+                case "A-":
+                    document.write(`<p class="text-blue-600 font-bold">التقييم العام: ممتاز</p>`);
+                    break;
+                case "B+":
+                case "B":
+                    document.write(`<p class="text-indigo-600 font-bold">التقييم العام: جيد جدًا</p>`);
+                    break;
+                case "C+":
+                case "C":
+                    document.write(`<p class="text-orange-600 font-bold">التقييم العام: مقبول</p>`);
+                    break;
+                default:
+                    document.write(`<p class="text-gray-500 font-bold">التقييم العام: غير مصنف</p>`);
+            }
+            document.write(`</div>`);
+
+            document.write(`</div>`); // Close student card
+            j++;
+        }
+
+        document.write(`</div>`); // Close students-grid
+    </script>
+</div>
+
+
+<script src="task.js"></script>
+</body>
+</html>
